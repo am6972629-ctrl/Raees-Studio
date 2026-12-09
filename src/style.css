@@ -1,0 +1,280 @@
+*{box-sizing:border-box}
+body{margin:0;background:#090912;color:#fff;font-family:Arial,sans-serif}
+.topbar{height:65px;padding:0 18px;display:flex;align-items:center;justify-content:space-between;background:#11111e;border-bottom:1px solid #25243a}
+.brand{font-size:22px;font-weight:800}.brand span,.brand small{color:#a855f7}.brand small{font-size:10px;letter-spacing:2px}
+button{cursor:pointer;border:0;color:white}
+.export,.import-btn{background:linear-gradient(120deg,#9333ea,#6366f1);padding:11px 20px;border-radius:10px;font-weight:700}
+main{max-width:850px;margin:auto;padding:16px}
+.preview-section,.timeline-section,.tools-section,.editor-panel{background:#12121f;border:1px solid #29283c;border-radius:15px;padding:15px;margin-bottom:15px}
+.section-heading{display:flex;justify-content:space-between;gap:8px;font-size:11px;color:#aaa5c3;font-weight:700;letter-spacing:1px;margin-bottom:13px}
+.preview{width:100%;aspect-ratio:16/9;background:#05050b;border:1px solid #302c49;border-radius:12px;overflow:hidden;display:grid;place-items:center;position:relative}
+.empty{text-align:center;padding:10px}.empty h2{font-size:18px}
+.empty p,footer{color:#88849f;font-size:12px}
+.play-icon{margin:auto;width:48px;height:48px;display:grid;place-items:center;background:#282044;color:#c084fc;border-radius:50%}
+#video{display:none;width:100%;height:100%;object-fit:contain}
+.import-btn{margin-top:10px}
+.play-controls{display:flex;align-items:center;gap:10px;margin-top:14px;font-size:12px}
+.play-controls button,.editor-panel button{background:#30204b;border-radius:8px;padding:10px 14px}
+#seek{flex:1;accent-color:#a855f7;min-width:0}
+.timeline{display:grid;gap:8px}
+.track-label{color:#a78bfa;font-size:10px;font-weight:700}
+.track{background:#242039;color:#c4b5fd;padding:14px;border-radius:8px;border-left:3px solid #a855f7;font-size:12px;overflow-wrap:anywhere}
+.audio-track{background:#172c32;border-left-color:#22d3ee;color:#67e8f9}
+.tools{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.tools button{min-height:72px;background:#201d34;border:1px solid #34304e;border-radius:12px;color:#c4b5fd;font-size:21px}
+.tools button span{display:block;font-size:11px;color:white;margin-top:7px}
+.tool-message{font-size:12px;color:#a78bfa;text-align:center;margin:15px 0 0}
+footer{text-align:center;padding:20px}
+.editor-panel h3{color:#c4b5fd;margin-top:0}
+.editor-panel label{display:block;margin:14px 0 6px;font-size:13px;color:#c4b5fd}
+.editor-panel input:not([type=file]),.editor-panel select{width:100%;padding:11px;background:#201d34;color:white;border:1px solid #484060;border-radius:8px;margin:5px 0}
+.editor-panel button{margin:10px 5px 0 0}
+#textOverlay{display:none;position:absolute;left:0;right:0;text-align:center;font-weight:bold;text-shadow:2px 2px 5px black;pointer-events:none}
+#textOverlay.top{top:20px}#textOverlay.center{top:50%;transform:translateY(-50%)}#textOverlay.bottom{bottom:20px}
+audio{width:100%;margin-top:10px}
+@media(min-width:600px){.tools{grid-template-columns:repeat(6,1fr)}}
+
+/* VibeX mobile video preview fix */
+#preview {
+  position: relative !important;
+  width: 100% !important;
+  height: auto !important;
+  max-height: 55vh !important;
+  aspect-ratio: 16 / 9;
+  object-fit: contain !important;
+  object-position: center center !important;
+  display: block;
+  margin: 0 auto !important;
+  background: #000 !important;
+}
+
+
+/* VIBEX LANDSCAPE EDITING STUDIO */
+@media (orientation: landscape) and (max-height: 600px) {
+
+  html, body, #app {
+    width: 100%;
+    height: 100%;
+    height: 100dvh;
+    margin: 0;
+    overflow: hidden;
+  }
+
+  #app {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .topbar {
+    height: 38px;
+    min-height: 38px;
+    padding: 3px 10px;
+  }
+
+  .brand {
+    font-size: 17px;
+  }
+
+  .export {
+    padding: 7px 12px;
+    font-size: 11px;
+  }
+
+  main {
+    flex: 1;
+    min-height: 0;
+    width: 100%;
+    max-width: none;
+    padding: 6px;
+    margin: 0;
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr);
+    grid-template-rows: minmax(0, 1fr) 145px;
+    grid-template-areas:
+      "preview tools"
+      "timeline panel";
+    gap: 6px;
+    overflow: hidden;
+  }
+
+  .preview-section {
+    grid-area: preview;
+    position: relative !important;
+    min-width: 0;
+    min-height: 0;
+    margin: 0;
+    padding: 6px;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+
+  .preview-section .section-heading {
+    font-size: 9px;
+    margin-bottom: 4px;
+  }
+
+  .preview {
+    flex: 1;
+    min-height: 0;
+    width: 100%;
+    height: auto;
+    max-height: none !important;
+    aspect-ratio: auto;
+    margin: 0 !important;
+  }
+
+  #video {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+
+  .play-controls {
+    flex-shrink: 0;
+    margin-top: 4px;
+    gap: 6px;
+    font-size: 10px;
+  }
+
+  .play-controls button {
+    padding: 5px 10px;
+  }
+
+  #seek {
+    min-width: 20px;
+  }
+
+  .timeline-section {
+    grid-area: timeline;
+    min-height: 0;
+    margin: 0;
+    padding: 7px;
+    overflow: auto;
+  }
+
+  .timeline-section .section-heading {
+    margin-bottom: 5px;
+    font-size: 9px;
+  }
+
+  .timeline {
+    gap: 4px;
+  }
+
+  .track {
+    padding: 7px;
+    min-height: 25px;
+  }
+
+  .tools-section {
+    grid-area: tools;
+    min-width: 0;
+    min-height: 0;
+    margin: 0;
+    padding: 7px;
+    overflow: hidden;
+  }
+
+  .tools-section .section-heading {
+    font-size: 10px;
+    margin-bottom: 6px;
+  }
+
+  .tools {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-rows: repeat(2, minmax(0, 1fr));
+    gap: 5px;
+  }
+
+  .tools button {
+    min-height: 48px;
+    padding: 4px;
+    font-size: 17px;
+  }
+
+  .tools button span {
+    font-size: 10px;
+    margin-top: 2px;
+  }
+
+  .tools button.selected-tool {
+    background: #55318a;
+    border: 1px solid #c084fc;
+  }
+
+  .tool-message {
+    font-size: 9px;
+    margin: 5px 0 0;
+  }
+
+  .editor-panel {
+    display: none;
+    grid-area: panel;
+    min-width: 0;
+    min-height: 0;
+    margin: 0;
+    padding: 7px;
+    overflow-y: auto;
+  }
+
+  .editor-panel.active-panel {
+    display: block;
+  }
+
+  .editor-panel h3 {
+    font-size: 12px;
+    margin-bottom: 5px;
+  }
+
+  .editor-panel label {
+    display: inline-block;
+    font-size: 10px;
+    margin: 4px;
+  }
+
+  .editor-panel input:not([type=file]),
+  .editor-panel select {
+    width: 100%;
+    padding: 5px;
+    margin: 2px 0;
+    font-size: 11px;
+  }
+
+  .editor-panel button {
+    padding: 6px 8px;
+    margin: 4px 2px;
+    font-size: 10px;
+  }
+
+  .editor-panel input[type=range] {
+    accent-color: #a855f7;
+  }
+
+  .editor-panel audio {
+    max-width: 100%;
+    height: 30px;
+  }
+
+  footer {
+    display: none;
+  }
+}
+
+
+/* VibeX force landscape layout on mobile */
+@media (orientation: landscape) and (max-width: 950px) {
+  main {
+    grid-template-columns: 1.2fr 0.8fr !important;
+    grid-template-rows: minmax(0, 1fr) 145px !important;
+    grid-template-areas:
+      "preview tools"
+      "timeline panel" !important;
+  }
+
+  .preview-section { grid-area: preview !important; }
+  .timeline-section { grid-area: timeline !important; }
+  .tools-section { grid-area: tools !important; }
+  .editor-panel.active-panel { grid-area: panel !important; }
+}
