@@ -34,8 +34,9 @@ jobs:
 
       - name: Install dependencies
         run: npm ci
-        - name: Build web app
-          run: npm run build
+
+      - name: Build web app
+        run: npm run build
 
       - name: Sync Android
         run: npx cap sync android
