@@ -108,7 +108,11 @@ export default {
           keys: Object.keys(result || {}),
           responseType: typeof result?.response,
           choicesType: typeof result?.choices,
-          choicesLength: result?.choices?.length ?? null
+          choicesLength: result?.choices?.length ?? null,
+          firstChoiceKeys: Object.keys(result?.choices?.[0] || {}),
+          finishReason: result?.choices?.[0]?.finish_reason ?? null,
+          messageKeys: Object.keys(result?.choices?.[0]?.message || {}),
+          contentType: typeof result?.choices?.[0]?.message?.content
         };
         return reply({
           error: "AI_EMPTY_DIAGNOSTIC " + JSON.stringify(debug)
