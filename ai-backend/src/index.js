@@ -86,6 +86,7 @@ export default {
         temperature: 0.7
       });
 
+      console.log("AI_DIAGNOSTIC", typeof result, Object.keys(result || {}));
       const content = result?.choices?.[0]?.message?.content;
       const choiceText = Array.isArray(content)
         ? content.map(part => typeof part === "string" ? part : part?.text || "").join("")
