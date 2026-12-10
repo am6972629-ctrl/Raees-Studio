@@ -1199,3 +1199,18 @@ audio{width:100%;margin-top:10px}
   .export { padding: 6px 7px; font-size: 10px; }
   .home-back { font-size: 10px; padding: 5px; }
 }
+
+/* FIX: Raees Studio mobile Home Screen scrolling */
+@media screen and (max-width: 950px) {
+  #homeScreen.home-screen {
+    height: 100dvh !important;
+    min-height: 0 !important;
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+    box-sizing: border-box !important;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior-y: contain;
+    touch-action: pan-y;
+    padding-bottom: calc(110px + env(safe-area-inset-bottom)) !important;
+  }
+}
