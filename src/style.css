@@ -663,3 +663,69 @@ audio{width:100%;margin-top:10px}
     display: none !important;
   }
 }
+
+
+/* RAEES STUDIO AI LAB */
+.ai-studio-screen {
+  min-height: 100dvh;
+  padding: 16px;
+  padding-bottom: 35px;
+  overflow-y: auto;
+  color: #f5f3ff;
+  background: radial-gradient(ellipse at top right,#30205a 0%,#111323 48%,#090b14 100%);
+  font-family: inherit;
+}
+.ai-header {
+  display:flex; align-items:center; justify-content:space-between;
+  gap:10px; margin-bottom:24px;
+}
+.ai-header button {
+  background:#29233e; color:white; border:1px solid #57418a;
+  border-radius:9px; padding:10px 13px;
+}
+.ai-header div { display:flex; flex-direction:column; gap:3px; }
+.ai-header div b { font-size:17px; }
+.ai-header div small { font-size:9px; color:#a99bc9; letter-spacing:2px; }
+.ai-status { color:#9de7bd; font-size:9px; }
+.ai-welcome {
+  padding:22px 18px; border:1px solid #57418a; border-radius:18px;
+  background:linear-gradient(130deg,#34205b,#171b35);
+  margin-bottom:20px;
+}
+.ai-welcome small { color:#c6a7ff; letter-spacing:2px; font-size:10px; }
+.ai-welcome h1 { font-size:25px; margin:10px 0; }
+.ai-welcome p { color:#c3bfd0; font-size:13px; margin:0; }
+.ai-grid {
+  display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px;
+}
+.ai-card {
+  min-height:125px; padding:15px 12px; text-align:left;
+  display:flex; flex-direction:column; gap:8px;
+  color:white; background:#191b2d; border:1px solid #34334c;
+  border-radius:14px;
+}
+.ai-card > span { font-size:25px; }
+.ai-card b { font-size:13px; }
+.ai-card small { color:#aaa8bd; font-size:10px; }
+.ai-card.ai-selected { border-color:#b18aff; background:#30234b; }
+.ai-workspace {
+  margin-top:20px; padding:16px; border-radius:15px;
+  background:#191b2d; border:1px solid #34334c;
+}
+.ai-workspace h3 { margin:0 0 8px; font-size:16px; }
+.ai-workspace p { color:#bbb7cb; font-size:12px; line-height:1.5; }
+.ai-workspace textarea {
+  width:100%; min-height:90px; padding:12px; resize:vertical;
+  border:1px solid #49445e; border-radius:9px;
+  color:white; background:#101220; font:inherit; font-size:13px;
+}
+.ai-workspace button {
+  width:100%; margin-top:10px; padding:12px;
+  color:white; font-weight:bold; border:0; border-radius:9px;
+  background:linear-gradient(90deg,#7045bd,#a14fc0);
+}
+#aiResult { padding:10px; background:#111322; border-radius:8px; }
+@media(min-width:700px) {
+  .ai-studio-screen { padding:25px 5%; }
+  .ai-grid { grid-template-columns:repeat(3,minmax(0,1fr)); }
+}
