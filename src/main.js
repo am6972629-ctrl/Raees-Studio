@@ -57,11 +57,34 @@ document.querySelector('#app').innerHTML = `
     <button class="ai-card" data-ai="enhance"><span>⚡</span><b>AI Video Enhance</b><small>Improve video quality</small></button>
     <button class="ai-card" data-ai="effects"><span>✨</span><b>AI Effects</b><small>Create visual effects</small></button>
     <button class="ai-card" data-ai="script"><span>📝</span><b>AI Script Writer</b><small>Write video scripts</small></button>
+    <button class="ai-card" data-ai="video"><span>🎥</span><b>AI Video Generator</b><small>Create videos from text prompts</small></button>
   </div>
   <section class="ai-workspace">
     <h3 id="aiToolTitle">Choose an AI tool</h3>
     <p id="aiToolDescription">Select any tool above to see its workspace.</p>
     <textarea id="aiPrompt" placeholder="Describe what you want to create..."></textarea>
+    <div id="aiVideoOptions" hidden style="margin-top:12px">
+      <label for="aiVideoDuration">Video Duration</label>
+      <select id="aiVideoDuration" style="width:100%;padding:10px;margin:6px 0 12px">
+        <option value="4">4 seconds</option>
+        <option value="5" selected>5 seconds</option>
+        <option value="6">6 seconds</option>
+        <option value="7">7 seconds</option>
+        <option value="8">8 seconds</option>
+        <option value="9">9 seconds</option>
+        <option value="10">10 seconds</option>
+        <option value="11">11 seconds</option>
+        <option value="12">12 seconds</option>
+      </select>
+      <label for="aiVideoRatio">Video Format</label>
+      <select id="aiVideoRatio" style="width:100%;padding:10px;margin:6px 0 12px">
+        <option value="16:9">Landscape (16:9)</option>
+        <option value="9:16">Portrait (9:16)</option>
+        <option value="1:1">Square (1:1)</option>
+      </select>
+    </div>
+    <video id="aiVideoPreview" controls playsinline hidden style="width:100%;max-height:360px;margin-top:12px"></video>
+    <a id="aiVideoDownload" hidden target="_blank" rel="noopener" style="display:block;margin-top:12px;color:#c9a7ff">Download Generated Video</a>
     <button id="aiRunBtn">✦ Start AI</button>
     <p id="aiResult">AI service connection will be configured securely in the next stage.</p>
   </section>
@@ -769,7 +792,8 @@ const aiTools = {
   voice: ['AI Voice Studio', 'Convert written text into natural speech.'],
   enhance: ['AI Video Enhance', 'Improve video sharpness and visual quality.'],
   effects: ['AI Effects', 'Create AI-powered visual effects for your content.'],
-  script: ['AI Script Writer', 'Create scripts for YouTube, Shorts and Reels.']
+  script: ['AI Script Writer', 'Create scripts for YouTube, Shorts and Reels.'],
+  video: ['AI Video Generator', 'Create a video from your text prompt.']
 }
 
 document.querySelectorAll('[data-ai]').forEach(btn => {
@@ -778,7 +802,11 @@ document.querySelectorAll('[data-ai]').forEach(btn => {
     $('aiToolTitle').textContent = item[0]
     $('aiToolDescription').textContent = item[1]
     $('aiPrompt').placeholder = 'Describe your ' + item[0] + ' request...'
-    $('aiResult').textContent = 'This tool needs a secure online AI service connection before it can generate results.'
+    $('aiResult').textContent = 'Write your prompt and start creating.'
+    $('aiVideoOptions').hidden = btn.dataset.ai !== 'video'
+    $('aiVideoPreview').hidden = true
+    $('aiVideoPreview').removeAttribute('src')
+    $('aiVideoDownload').hidden = true
     document.querySelectorAll('.ai-card').forEach(card => card.classList.remove('ai-selected'))
     btn.classList.add('ai-selected')
   }
@@ -791,20 +819,67 @@ $('aiRunBtn').onclick = async () => {
     return
   }
 
-  if ($('aiToolTitle').textContent !== 'AI Script Writer') {
-    $('aiResult').textContent = 'This AI tool is coming next. Script Writer is the first connected tool.'
+  const tool = $('aiToolTitle').textContent
+  if (tool !== 'AI Script Writer' && tool !== 'AI Video Generator') {
+    $('aiResult').textContent = 'This AI tool is coming next.'
     return
   }
 
   const button = $('aiRunBtn')
   button.disabled = true
-  button.textContent = 'Generating...'
-  $('aiResult').textContent = 'Connecting securely to Raees Studio AI...'
 
   try {
-    const { runScriptAI } = await import('./ai-service.js')
-    const result = await runScriptAI(prompt)
-    $('aiResult').textContent = result
+    if (tool === 'AI Script Writer') {
+      button.textContent = 'Generating...'
+      $('aiResult').textContent = 'Connecting securely to Raees Studio AI...'
+      const { runScriptAI } = await import('./ai-service.js')
+      const result = await runScriptAI(prompt)
+      $('aiResult').textContent = result
+    } else {
+      button.textContent = 'Starting video...'
+      $('aiResult').textContent = 'Submitting your video request...'
+
+      const { createVideoAI, getVideoAIStatus } = await import('./ai-service.js')
+      const task = await createVideoAI(
+        prompt,
+        $('aiVideoDuration').value,
+        $('aiVideoRatio').value
+      )
+
+      if (!task.video_id) throw new Error('Video task ID nahi mila.')
+
+      $('aiResult').textContent = 'Video task started. Please wait...'
+
+      let completed = false
+
+      for (let attempt = 0; attempt < 60; attempt++) {
+        await new Promise(resolve => setTimeout(resolve, 5000))
+
+        button.textContent = 'Creating video...'
+        const statusData = await getVideoAIStatus(task.video_id)
+        const status = String(statusData.status || 'processing').toLowerCase()
+
+        if (status === 'completed' && statusData.url) {
+          $('aiVideoPreview').src = statusData.url
+          $('aiVideoPreview').hidden = false
+          $('aiVideoDownload').href = statusData.url
+          $('aiVideoDownload').hidden = false
+          $('aiResult').textContent = 'Your video is ready!'
+          completed = true
+          break
+        }
+
+        if (status === 'failed' || status === 'error') {
+          throw new Error('Video generation failed. Please try again.')
+        }
+
+        $('aiResult').textContent = 'Video is processing... ' + (attempt + 1) + '/60'
+      }
+
+      if (!completed) {
+        $('aiResult').textContent = 'Video abhi processing mein hai. Thori dair baad dobara try karein.'
+      }
+    }
   } catch (error) {
     $('aiResult').textContent = 'AI Error: ' + error.message
   } finally {

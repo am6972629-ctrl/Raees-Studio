@@ -54,11 +54,95 @@ export default {
       return reply({ ok: true, service: "Raees Studio AI", status: "ready" });
     }
 
-    if (url.pathname !== "/api/ai/script" || request.method !== "POST") {
+    const isScriptRoute = url.pathname === "/api/ai/script" && request.method === "POST";
+    const isVideoCreateRoute = url.pathname === "/api/ai/video" && request.method === "POST";
+    const isVideoStatusRoute = url.pathname === "/api/ai/video/status" && request.method === "GET";
+
+    if (!isScriptRoute && !isVideoCreateRoute && !isVideoStatusRoute) {
       return reply({ error: "Endpoint not found or method not allowed." }, 404);
     }
 
     try {
+      if (isVideoCreateRoute || isVideoStatusRoute) {
+        if (!env.FIREBASE_PROJECT_ID || !env.AGNES_API_KEY) {
+          return reply({ error: "Video AI configuration incomplete." }, 503);
+        }
+
+        await verifyUser(request, env.FIREBASE_PROJECT_ID);
+
+        if (isVideoCreateRoute) {
+          const body = await request.json();
+          const prompt = typeof body.prompt === "string" ? body.prompt.trim() : "";
+          const seconds = ["4", "5", "6", "7", "8", "9", "10", "11", "12"].includes(String(body.seconds))
+            ? String(body.seconds) : "5";
+          const aspectRatio = ["16:9", "9:16", "1:1"].includes(body.aspect_ratio)
+            ? body.aspect_ratio : "16:9";
+
+          if (!prompt) return reply({ error: "Video prompt likhein." }, 400);
+          if (prompt.length > 2000) return reply({ error: "Video prompt maximum 2000 characters ka ho sakta hai." }, 413);
+
+          const providerResponse = await fetch("https://apihub.agnes-ai.com/v1/videos", {
+            method: "POST",
+            headers: {
+              "Authorization": `Bearer ${env.AGNES_API_KEY}`,
+              "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+              model: "agnes-video-2.5-flash",
+              prompt,
+              mode: "text",
+              seconds,
+              size: "720P",
+              aspect_ratio: aspectRatio,
+              n: 1
+            })
+          });
+
+          const data = await providerResponse.json().catch(() => ({}));
+
+          if (!providerResponse.ok) {
+            console.error("Agnes video create failed:", providerResponse.status);
+            return reply({
+              error: data.message || data.error || "Video service abhi busy hai. Thori dair baad try karein."
+            }, providerResponse.status === 503 ? 503 : 502);
+          }
+
+          const videoId = data.video_id || data.data?.video_id || data.task_id || data.data?.task_id || data.id;
+
+          if (!videoId) {
+            console.error("Agnes response missing video ID");
+            return reply({ error: "Video task ID nahi mila. Dobara try karein." }, 502);
+          }
+
+          return reply({ ok: true, video_id: String(videoId), status: data.status || "processing" });
+        }
+
+        const videoId = url.searchParams.get("video_id") || "";
+        if (!videoId || videoId.length > 200) {
+          return reply({ error: "Valid video ID required." }, 400);
+        }
+
+        const statusUrl = new URL("https://apihub.agnes-ai.com/agnesapi");
+        statusUrl.searchParams.set("video_id", videoId);
+        statusUrl.searchParams.set("model_name", "agnes-video-2.5-flash");
+
+        const providerResponse = await fetch(statusUrl, {
+          headers: { "Authorization": `Bearer ${env.AGNES_API_KEY}` }
+        });
+        const data = await providerResponse.json().catch(() => ({}));
+
+        if (!providerResponse.ok) {
+          console.error("Agnes video status failed:", providerResponse.status);
+          return reply({ error: "Video status check nahi ho saka." }, 502);
+        }
+
+        return reply({
+          ok: true,
+          status: data.status || data.data?.status || "processing",
+          url: data.url || data.data?.url || data.result?.url || null
+        });
+      }
+
       if (!env.FIREBASE_PROJECT_ID || !env.AI) {
         return reply({ error: "AI backend configuration incomplete." }, 503);
       }
