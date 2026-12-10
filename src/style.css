@@ -906,3 +906,121 @@ audio{width:100%;margin-top:10px}
   .rat-clip { top: 7px; height: 37px; }
   .rat-buttons button { padding: 6px 7px; }
 }
+
+/* RAEES STUDIO FINAL MOBILE PORTRAIT LAYOUT */
+@media screen and (max-width: 950px) and (orientation: portrait) {
+  html, body, #app {
+    width: 100% !important;
+    height: 100% !important;
+    min-height: 0 !important;
+    overflow: hidden !important;
+  }
+
+  #editorScreen.editor-screen {
+    width: 100% !important;
+    height: 100dvh !important;
+    min-height: 0 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    overflow: hidden !important;
+  }
+
+  #editorScreen > .topbar {
+    flex: 0 0 52px !important;
+    height: 52px !important;
+    min-height: 52px !important;
+  }
+
+  #editorScreen > main {
+    flex: 1 1 0 !important;
+    width: 100% !important;
+    height: 0 !important;
+    min-height: 0 !important;
+    margin: 0 !important;
+    padding: 6px !important;
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) !important;
+    grid-template-rows: minmax(0, 1fr) minmax(125px, 0.55fr) 76px !important;
+    grid-template-areas:
+      "preview"
+      "timeline"
+      "tools" !important;
+    gap: 6px !important;
+    overflow: hidden !important;
+  }
+
+  #editorScreen .preview-section {
+    grid-area: preview !important;
+    min-height: 0 !important;
+    height: auto !important;
+    margin: 0 !important;
+    overflow: hidden !important;
+  }
+
+  #editorScreen .preview {
+    flex: 1 1 0 !important;
+    min-height: 0 !important;
+    height: 0 !important;
+    max-height: none !important;
+  }
+
+  #editorScreen .timeline-section {
+    grid-area: timeline !important;
+    min-height: 0 !important;
+    height: auto !important;
+    margin: 0 !important;
+    overflow-y: auto !important;
+  }
+
+  #editorScreen .tools-section {
+    grid-area: tools !important;
+    height: 76px !important;
+    min-height: 76px !important;
+    margin: 0 !important;
+    padding: 3px !important;
+    overflow: hidden !important;
+  }
+
+  #editorScreen .tools {
+    width: 100% !important;
+    height: 100% !important;
+    display: grid !important;
+    grid-template-columns: repeat(9, minmax(0, 1fr)) !important;
+    grid-template-rows: 1fr !important;
+    gap: 1px !important;
+    overflow: hidden !important;
+  }
+
+  #editorScreen .tools button {
+    width: 100% !important;
+    min-width: 0 !important;
+    min-height: 60px !important;
+    height: 65px !important;
+    padding: 2px 0 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    font-size: 17px !important;
+  }
+
+  #editorScreen .tools button span {
+    display: block !important;
+    font-size: clamp(7px, 2vw, 10px) !important;
+    white-space: nowrap !important;
+  }
+
+  #editorScreen .editor-panel {
+    position: fixed !important;
+    z-index: 100 !important;
+    left: 8px !important;
+    right: 8px !important;
+    bottom: max(82px, env(safe-area-inset-bottom)) !important;
+    max-height: 42dvh !important;
+    overflow-y: auto !important;
+  }
+
+  #editorScreen .editor-panel.active-panel {
+    display: block !important;
+  }
+}
