@@ -76,9 +76,12 @@ document.querySelector('#app').innerHTML = `
   <div class="section-heading">EDITING TOOLS</div>
   <div class="tools">
     <button id="addVideo">🎬<span>Video</span></button>
-    <button id="trimTool">✂️<span>Trim</span></button>
+    <button id="trimTool">✂️<span>Edit</span></button>
     <button id="audioTool">🎵<span>Audio</span></button>
     <button id="textTool">T<span>Text</span></button>
+    <button id="effectsTool">✨<span>Effects</span></button>
+    <button id="overlayTool">▧<span>Overlay</span></button>
+    <button id="captionsTool">CC<span>Captions</span></button>
     <button id="filterTool">◐<span>Filters</span></button>
     <button id="speedTool">⏩<span>Speed</span></button>
   </div>
@@ -447,3 +450,18 @@ $('audioTool').onclick = () => {
 }
 
 showEditorPanel(0)
+
+
+/* Bottom toolbar actions */
+$('effectsTool').onclick = () => {
+  showEditorPanel(1)
+  say('Effects: choose a visual filter.')
+}
+$('overlayTool').onclick = () => {
+  showEditorPanel(2)
+  say('Overlay: add text overlay to your video.')
+}
+$('captionsTool').onclick = () => {
+  showEditorPanel(2)
+  say('Captions: add subtitle text.')
+}

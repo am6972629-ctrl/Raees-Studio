@@ -323,3 +323,343 @@ audio{width:100%;margin-top:10px}
   padding: 10px 14px;
   font-weight: 600;
 }
+
+/* RAEES STUDIO - CAPCUT STYLE MOBILE EDITOR */
+@media (max-width: 950px) {
+  html, body, #app {
+    width: 100%;
+    height: 100%;
+    height: 100dvh;
+    margin: 0;
+    overflow: hidden;
+  }
+
+  .editor-screen {
+    height: 100dvh;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    background: #101010;
+  }
+
+  .topbar {
+    height: 55px;
+    min-height: 55px;
+    padding: 5px 10px;
+    gap: 8px;
+    flex-shrink: 0;
+    background: #111;
+  }
+
+  .brand {
+    font-size: 17px;
+    white-space: nowrap;
+  }
+
+  .brand small { display: none; }
+
+  .home-back, .export {
+    padding: 9px 11px;
+    font-size: 12px;
+    white-space: nowrap;
+  }
+
+  main {
+    width: 100%;
+    max-width: none;
+    height: auto;
+    min-height: 0;
+    flex: 1;
+    margin: 0;
+    padding: 7px;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: minmax(0, 55fr) minmax(160px, 30fr) minmax(70px, 15fr);
+    gap: 6px;
+    overflow: hidden;
+  }
+
+  .preview-section {
+    min-height: 0;
+    margin: 0;
+    padding: 8px;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    background: #111;
+    border-color: #292929;
+  }
+
+  .section-heading {
+    flex-shrink: 0;
+    font-size: 10px;
+    margin-bottom: 6px;
+  }
+
+  .preview {
+    flex: 1;
+    min-height: 0;
+    width: 100%;
+    height: auto;
+    max-height: none !important;
+    aspect-ratio: auto;
+    display: grid;
+    place-items: center;
+    margin: 0 !important;
+    background: #000 !important;
+    border: 0;
+    border-radius: 5px;
+  }
+
+  #video {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+
+  .empty h2 { font-size: 16px; }
+  .empty p { font-size: 11px; }
+
+  .play-controls {
+    flex-shrink: 0;
+    margin-top: 5px;
+    gap: 8px;
+    font-size: 11px;
+  }
+
+  .play-controls button {
+    min-width: 42px;
+    padding: 8px;
+  }
+
+  #seek { min-width: 20px; }
+
+  .timeline-section {
+    min-height: 0;
+    margin: 0;
+    padding: 8px;
+    overflow: auto;
+    background: #151515;
+    border-color: #292929;
+  }
+
+  .timeline-section .section-heading {
+    margin-bottom: 5px;
+  }
+
+  .timeline { display: none; }
+
+  #vibex-track-panel {
+    margin: 0;
+    padding: 0;
+    overflow: visible;
+  }
+
+  #vibex-track-panel h3 {
+    font-size: 13px;
+    margin: 3px 0 8px;
+    color: #eee;
+  }
+
+  #vibex-track-panel .track-actions {
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    margin-bottom: 5px;
+  }
+
+  #vibex-track-panel button {
+    flex-shrink: 0;
+    padding: 7px 10px;
+    font-size: 11px;
+    background: #303030;
+    border-radius: 5px;
+  }
+
+  #vibex-tracks {
+    max-height: 125px;
+    overflow: auto;
+  }
+
+  .vibex-track {
+    min-height: 43px !important;
+    margin: 5px 0 !important;
+  }
+
+  .vibex-track strong {
+    min-width: 55px !important;
+    font-size: 10px !important;
+  }
+
+  .tools-section {
+    min-height: 0;
+    margin: 0;
+    padding: 5px;
+    overflow: hidden;
+    background: #171717;
+    border: 0;
+    border-radius: 0;
+  }
+
+  .tools-section .section-heading,
+  .tool-message {
+    display: none;
+  }
+
+  .tools {
+    height: 100%;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scrollbar-width: none;
+  }
+
+  .tools::-webkit-scrollbar { display: none; }
+
+  .tools button {
+    flex: 0 0 72px;
+    min-width: 72px;
+    min-height: 62px;
+    padding: 5px 2px;
+    background: transparent;
+    border: 0;
+    border-radius: 8px;
+    color: #ddd;
+    font-size: 21px;
+  }
+
+  .tools button span {
+    display: block;
+    margin-top: 5px;
+    font-size: 10px;
+    color: #eee;
+  }
+
+  .tools button.selected-tool {
+    background: #343044;
+    color: #c084fc;
+  }
+
+  .editor-panel {
+    display: none;
+    position: fixed;
+    z-index: 50;
+    left: 8px;
+    right: 8px;
+    bottom: max(78px, env(safe-area-inset-bottom));
+    max-height: 42dvh;
+    overflow-y: auto;
+    margin: 0;
+    padding: 14px;
+    background: #222;
+    border: 1px solid #555;
+    border-radius: 14px;
+    box-shadow: 0 0 25px #000b;
+  }
+
+  .editor-panel.active-panel { display: block; }
+
+  .editor-panel h3 {
+    font-size: 15px;
+    margin: 0 0 10px;
+  }
+
+  .editor-panel label {
+    display: block;
+    font-size: 12px;
+    margin: 9px 0 4px;
+  }
+
+  .editor-panel input:not([type=file]),
+  .editor-panel select {
+    width: 100%;
+    padding: 9px;
+    font-size: 13px;
+    background: #333;
+    color: white;
+    border: 1px solid #555;
+    border-radius: 7px;
+  }
+
+  .editor-panel button {
+    padding: 9px 12px;
+    margin: 6px 3px;
+    background: #6338a8;
+    border-radius: 7px;
+  }
+
+  .editor-panel audio {
+    width: 100%;
+    height: 35px;
+  }
+
+  footer { display: none; }
+}
+
+/* FINAL RAEES STUDIO ONE-LINE TOOLBAR */
+@media (max-width: 950px) {
+  .editor-screen main {
+    grid-template-rows: minmax(0, 52fr) minmax(145px, 32fr) 76px !important;
+  }
+
+  .tools-section {
+    height: 76px !important;
+    min-height: 76px !important;
+    padding: 4px 3px !important;
+    display: flex !important;
+    align-items: center !important;
+    overflow: hidden !important;
+  }
+
+  .tools {
+    width: 100% !important;
+    height: 100% !important;
+    display: grid !important;
+    grid-template-columns: repeat(9, minmax(0, 1fr)) !important;
+    grid-template-rows: 1fr !important;
+    gap: 1px !important;
+    overflow: hidden !important;
+    align-items: center !important;
+  }
+
+  .tools button {
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: none !important;
+    height: 65px !important;
+    min-height: 65px !important;
+    flex: initial !important;
+    padding: 3px 0 !important;
+    margin: 0 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: center !important;
+    align-items: center !important;
+    gap: 5px !important;
+    font-size: 18px !important;
+    border-radius: 7px !important;
+    white-space: nowrap !important;
+  }
+
+  .tools button span {
+    display: block !important;
+    font-size: clamp(7px, 2vw, 10px) !important;
+    line-height: 1 !important;
+    margin: 0 !important;
+    white-space: nowrap !important;
+  }
+
+  .tools button.selected-tool {
+    background: #343044 !important;
+    color: #c084fc !important;
+    border: 1px solid #9b70ed !important;
+  }
+
+  .tools-section .section-heading,
+  .tools-section .tool-message {
+    display: none !important;
+  }
+}
