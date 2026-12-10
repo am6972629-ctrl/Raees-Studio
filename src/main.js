@@ -443,7 +443,7 @@ $('exportBtn').onclick = async () => {
   draw()
 }
 
-mountTimeline()
+// Extra Multi-Track panel disabled; original Video/Audio timeline retained.
 const audioTimeline = mountAudioTimeline({ video, audio, message })
 
 // Raees Studio Landscape Tool Panel
