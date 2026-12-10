@@ -86,9 +86,20 @@ export default {
         temperature: 0.7
       });
 
-      const output = typeof result === "string"
-        ? result
-        : result?.response || result?.output_text || "";
+      const content = result?.choices?.[0]?.message?.content;
+      const choiceText = Array.isArray(content)
+        ? content.map(part => typeof part === "string" ? part : part?.text || "").join("")
+        : content;
+
+      const output = (
+        typeof result === "string" ? result :
+        result?.response ||
+        result?.output_text ||
+        choiceText ||
+        result?.choices?.[0]?.text ||
+        result?.result?.response ||
+        ""
+      ).trim();
 
       if (!output) {
         return reply({ error: "AI ne empty response diya. Dobara try karein." }, 502);
