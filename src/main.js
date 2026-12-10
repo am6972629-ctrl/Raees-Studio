@@ -1,4 +1,5 @@
 import { mountTimeline } from './timeline-ui.js'
+import { App } from '@capacitor/app'
 import './style.css'
 
 document.querySelector('#app').innerHTML = `
@@ -38,6 +39,7 @@ document.querySelector('#app').innerHTML = `
 <div id="editorScreen" class="editor-screen" style="display:none">
 <header class="topbar">
   <div class="brand"><span>V</span> Raees Studio <small>EDITOR</small></div>
+  <button class="home-back" id="homeBtn">⌂ Home</button>
   <button class="export" id="exportBtn">Export WebM</button>
 </header>
 <main>
@@ -155,6 +157,22 @@ const $ = id => document.getElementById(id)
 const video = $('video')
 const audio = $('audioPlayer')
 const message = $('message')
+
+const showHome = () => {
+  $('editorScreen').style.display = 'none'
+  $('homeScreen').style.display = 'block'
+}
+
+$('homeBtn').onclick = showHome
+
+App.addListener('backButton', () => {
+  if ($('editorScreen').style.display !== 'none') {
+    showHome()
+  } else {
+    App.exitApp()
+  }
+})
+
 $('newVideoBtn').onclick = () => {
   $('homeScreen').style.display = 'none'
   $('editorScreen').style.display = 'block'

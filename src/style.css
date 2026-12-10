@@ -314,3 +314,12 @@ audio{width:100%;margin-top:10px}
 .home-nav small{font-size:9px}
 .editor-screen{min-height:100vh}
 @media(min-width:700px){.home-screen{max-width:760px;margin:auto}.home-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+
+.home-back {
+  background: #263b68;
+  color: white;
+  border: 1px solid #5275b9;
+  border-radius: 10px;
+  padding: 10px 14px;
+  font-weight: 600;
+}
