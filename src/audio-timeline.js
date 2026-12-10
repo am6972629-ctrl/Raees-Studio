@@ -273,5 +273,52 @@ export function mountAudioTimeline({ video, audio, message }) {
   window.addEventListener('resize', render);
   render();
 
-  return { setSource };
+  function getState() {
+    return {
+      clips: clips.map(clip => ({ ...clip })),
+      selected,
+      sourceName,
+      sourceDuration,
+      nextId
+    };
+  }
+
+  function setState(state) {
+    if (!state || !Array.isArray(state.clips)) return;
+
+    clips = state.clips
+      .filter(c => c && Number.isFinite(Number(c.id)) &&
+        Number.isFinite(Number(c.start)) &&
+        Number.isFinite(Number(c.duration)) &&
+        Number.isFinite(Number(c.sourceStart)) &&
+        Number(c.duration) > 0)
+      .map(c => ({
+        id: Number(c.id),
+        start: Math.max(0, Number(c.start)),
+        duration: Number(c.duration),
+        sourceStart: Math.max(0, Number(c.sourceStart))
+      }));
+
+    sourceName = String(state.sourceName || sourceName || '');
+    sourceDuration = Number(audio.duration) || Number(state.sourceDuration) || 0;
+
+    const ids = clips.map(c => c.id);
+    selected = ids.includes(Number(state.selected))
+      ? Number(state.selected)
+      : (ids.length ? ids[0] : null);
+
+    nextId = Math.max(
+      Number(state.nextId) || 1,
+      ...ids.map(id => id + 1),
+      1
+    );
+
+    durationLabel.textContent = sourceDuration > 0
+      ? sourceDuration.toFixed(1) + ' sec'
+      : 'No audio';
+
+    render();
+  }
+
+  return { setSource, getState, setState };
 }

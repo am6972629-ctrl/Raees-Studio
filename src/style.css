@@ -1147,3 +1147,55 @@ audio{width:100%;margin-top:10px}
     display: block !important;
   }
 }
+
+
+/* RAEES FIREBASE AUTH */
+#raees-auth {
+  margin: 12px 14px;
+  padding: 15px;
+  border: 1px solid rgba(130,150,190,.25);
+  border-radius: 14px;
+  background: var(--panel, #171d2b);
+  color: var(--text, #fff);
+}
+#raees-auth .ra-auth-heading {
+  display:flex; justify-content:space-between; align-items:center;
+  gap:10px; margin-bottom:12px;
+}
+#raees-auth #ra-auth-status { font-size:12px; opacity:.75; }
+#raees-auth input {
+  display:block; width:100%; box-sizing:border-box;
+  margin:8px 0; padding:12px; border-radius:9px;
+  border:1px solid #59647a; background:#101522; color:white;
+}
+#raees-auth .ra-auth-actions {
+  display:flex; flex-wrap:wrap; gap:8px; margin-top:10px;
+}
+#raees-auth button {
+  padding:10px 14px; border:0; border-radius:9px;
+  background:#5969e8; color:white; font-weight:600;
+}
+#raees-auth button:disabled { opacity:.5; }
+#raees-auth #ra-auth-message { font-size:12px; min-height:16px; }
+#raees-auth #ra-auth-user {
+  display:flex; justify-content:space-between; align-items:center; gap:8px;
+}
+#raees-auth [hidden] { display:none !important; }
+
+/* Raees Studio project save/open controls */
+.project-action {
+  background: #29213f;
+  border: 1px solid #65449a;
+  border-radius: 8px;
+  padding: 9px 12px;
+  font-size: 12px;
+  white-space: nowrap;
+}
+@media(max-width:600px) {
+  .topbar { gap: 5px; padding-left: 6px; padding-right: 6px; }
+  .brand { font-size: 13px; }
+  .brand small { display: none; }
+  .project-action { padding: 6px 7px; font-size: 10px; }
+  .export { padding: 6px 7px; font-size: 10px; }
+  .home-back { font-size: 10px; padding: 5px; }
+}

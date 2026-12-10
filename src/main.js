@@ -1,6 +1,7 @@
 import { mountTimeline } from './timeline-ui.js'
 import { mountAudioTimeline } from './audio-timeline.js'
 import { App } from '@capacitor/app'
+import { initFirebaseAuth } from './firebase-auth.js'
 import './style.css'
 
 document.querySelector('#app').innerHTML = `
@@ -70,7 +71,9 @@ document.querySelector('#app').innerHTML = `
 <header class="topbar">
   <div class="brand"><span>V</span> Raees Studio <small>EDITOR</small></div>
   <button class="home-back" id="homeBtn">⌂ Home</button>
-  <select id="exportResolution" class="export-resolution"><option value="source">Original</option><option value="1080">1080p</option><option value="4k">4K</option><option value="8k">8K</option></select>\n  <button class="export" id="exportBtn">Export WebM</button>
+  <select id="exportResolution" class="export-resolution"><option value="source">Original</option><option value="1080">1080p</option><option value="4k">4K</option><option value="8k">8K</option></select>\n  <button class="project-action" id="saveProjectBtn">💾 Save</button>
+  <button class="project-action" id="openProjectBtn">📂 Open</button>
+  <button class="export" id="exportBtn">Export WebM</button>
 </header>
 <main>
 <section class="preview-section">
@@ -187,6 +190,7 @@ document.querySelector('#app').innerHTML = `
 `
 
 const $ = id => document.getElementById(id)
+initFirebaseAuth()
 const video = $('video')
 const audio = $('audioPlayer')
 const message = $('message')
@@ -213,6 +217,8 @@ $('newVideoBtn').onclick = () => {
 }
 $('editPhotoBtn').onclick = () => alert('Photo Editor will be added soon.')
 let videoURL = null
+let currentVideoFile = null
+let currentAudioFile = null
 let audioURL = null
 let trimIn = 0
 let trimOut = 0
@@ -231,6 +237,7 @@ $('addVideo').onclick = importVideo
 $('fileInput').onchange = () => {
   const file = $('fileInput').files[0]
   if (!file) return
+  currentVideoFile = file
   if (videoURL) URL.revokeObjectURL(videoURL)
   videoURL = URL.createObjectURL(file)
   video.src = videoURL
@@ -354,6 +361,7 @@ $('audioTool').onclick = () => $('audioInput').click()
 $('audioInput').onchange = () => {
   const file = $('audioInput').files[0]
   if (!file) return
+  currentAudioFile = file
   if (audioURL) URL.revokeObjectURL(audioURL)
   audioURL = URL.createObjectURL(file)
   audio.src = audioURL
@@ -369,6 +377,7 @@ $('removeAudio').onclick = () => {
   audio.load()
   if (audioURL) URL.revokeObjectURL(audioURL)
   audioURL = null
+  currentAudioFile = null
   audioTimeline.setSource(null)
   $('audioTrack').textContent = 'No audio imported'
   say('Audio removed.')
@@ -445,6 +454,228 @@ $('exportBtn').onclick = async () => {
 
 // Extra Multi-Track panel disabled; original Video/Audio timeline retained.
 const audioTimeline = mountAudioTimeline({ video, audio, message })
+
+// Local project storage: media files and editing settings.
+function openProjectDB() {
+  return new Promise((resolve, reject) => {
+    const request = indexedDB.open('RaeesStudioProjects', 1)
+    request.onupgradeneeded = () => {
+      const db = request.result
+      if (!db.objectStoreNames.contains('projects')) {
+        db.createObjectStore('projects', { keyPath: 'id' })
+      }
+    }
+    request.onsuccess = () => resolve(request.result)
+    request.onerror = () => reject(request.error)
+  })
+}
+
+function mediaReady(media) {
+  if (media.readyState >= 1 && Number.isFinite(media.duration)) {
+    return Promise.resolve()
+  }
+  return new Promise((resolve, reject) => {
+    const cleanup = () => {
+      media.removeEventListener('loadedmetadata', ready)
+      media.removeEventListener('error', failed)
+    }
+    const ready = () => { cleanup(); resolve() }
+    const failed = () => { cleanup(); reject(new Error('Media file could not be opened.')) }
+    media.addEventListener('loadedmetadata', ready)
+    media.addEventListener('error', failed)
+  })
+}
+
+function storedFile(blob, name, type, lastModified) {
+  if (!blob) return null
+  if (typeof File !== 'undefined' && blob instanceof File) return blob
+  return new File([blob], name || 'media', {
+    type: type || blob.type || '',
+    lastModified: lastModified || Date.now()
+  })
+}
+
+$('saveProjectBtn').onclick = async () => {
+  if (!currentVideoFile) {
+    return say('Pehle video import karo, phir project save karo.')
+  }
+
+  const defaultName = currentVideoFile.name.replace(/\.[^.]+$/, '') || 'My Project'
+  const name = prompt('Project ka naam:', defaultName)
+  if (!name || !name.trim()) return
+
+  try {
+    say('Project save ho raha hai...')
+    const db = await openProjectDB()
+
+    const state = {
+      trimIn,
+      trimOut,
+      currentTime: video.currentTime || 0,
+      filterSelect: $('filterSelect').value,
+      brightness: $('brightness').value,
+      contrast: $('contrast').value,
+      saturation: $('saturation').value,
+      overlayText: $('overlayText').value,
+      textColor: $('textColor').value,
+      textSize: $('textSize').value,
+      textPosition: $('textPosition').value,
+      speedSelect: $('speedSelect').value,
+      audioVolume: $('audioVolume').value,
+      exportResolution: $('exportResolution').value,
+      audioTimeline: audioTimeline.getState()
+    }
+
+    const record = {
+      id: String(Date.now()) + '-' + Math.random().toString(36).slice(2),
+      name: name.trim(),
+      updatedAt: Date.now(),
+      videoFile: currentVideoFile,
+      videoName: currentVideoFile.name,
+      videoType: currentVideoFile.type,
+      videoLastModified: currentVideoFile.lastModified,
+      audioFile: currentAudioFile,
+      audioName: currentAudioFile?.name || '',
+      audioType: currentAudioFile?.type || '',
+      audioLastModified: currentAudioFile?.lastModified || 0,
+      state
+    }
+
+    await new Promise((resolve, reject) => {
+      const tx = db.transaction('projects', 'readwrite')
+      tx.objectStore('projects').put(record)
+      tx.oncomplete = resolve
+      tx.onerror = () => reject(tx.error)
+      tx.onabort = () => reject(tx.error || new Error('Save cancelled'))
+    })
+
+    db.close()
+    say('Project successfully saved: ' + name.trim())
+  } catch (error) {
+    console.error(error)
+    say('Project save nahi hua: ' + error.message)
+  }
+}
+
+$('openProjectBtn').onclick = async () => {
+  try {
+    say('Saved projects load ho rahe hain...')
+    const db = await openProjectDB()
+
+    const projects = await new Promise((resolve, reject) => {
+      const tx = db.transaction('projects', 'readonly')
+      const request = tx.objectStore('projects').getAll()
+      request.onsuccess = () => resolve(request.result || [])
+      request.onerror = () => reject(request.error)
+    })
+
+    db.close()
+
+    projects.sort((a, b) => b.updatedAt - a.updatedAt)
+    if (!projects.length) return say('Abhi koi saved project nahi hai.')
+
+    const menu = projects.map((item, i) =>
+      (i + 1) + '. ' + item.name + ' — ' +
+      new Date(item.updatedAt).toLocaleString()
+    ).join('\n')
+
+    const choice = prompt('Open karne ke liye project number likho:\n\n' + menu)
+    if (choice === null) return
+
+    const index = Number(choice) - 1
+    if (!Number.isInteger(index) || index < 0 || index >= projects.length) {
+      return say('Invalid project number.')
+    }
+
+    const project = projects[index]
+    const state = project.state || {}
+    say('Project open ho raha hai...')
+
+    const videoFile = storedFile(
+      project.videoFile,
+      project.videoName,
+      project.videoType,
+      project.videoLastModified
+    )
+    if (!videoFile) throw new Error('Saved video file missing hai.')
+
+    currentVideoFile = videoFile
+    if (videoURL) URL.revokeObjectURL(videoURL)
+    videoURL = URL.createObjectURL(videoFile)
+
+    $('homeScreen').style.display = 'none'
+    $('editorScreen').style.display = 'flex'
+    video.style.display = 'block'
+    $('empty').style.display = 'none'
+    $('videoStatus').textContent = videoFile.name
+    $('videoTrack').textContent = videoFile.name
+
+    const videoLoaded = mediaReady(video)
+    video.src = videoURL
+    video.load()
+    await videoLoaded
+
+    trimIn = Math.max(0, Number(state.trimIn) || 0)
+    trimOut = Number(state.trimOut) > trimIn
+      ? Math.min(Number(state.trimOut), video.duration)
+      : video.duration
+
+    $('trimStart').value = trimIn
+    $('trimEnd').value = trimOut
+    $('duration').textContent = timeFormat(video.duration)
+
+    const audioFile = storedFile(
+      project.audioFile,
+      project.audioName,
+      project.audioType,
+      project.audioLastModified
+    )
+
+    if (audioFile) {
+      currentAudioFile = audioFile
+      if (audioURL) URL.revokeObjectURL(audioURL)
+      audioURL = URL.createObjectURL(audioFile)
+
+      const audioLoaded = mediaReady(audio)
+      audio.src = audioURL
+      audio.load()
+      audioTimeline.setSource(audioFile)
+      await audioLoaded
+      if (state.audioTimeline) audioTimeline.setState(state.audioTimeline)
+      $('audioTrack').textContent = audioFile.name
+    } else {
+      currentAudioFile = null
+      audio.pause()
+      audio.removeAttribute('src')
+      audio.load()
+      audioTimeline.setSource(null)
+      $('audioTrack').textContent = 'No audio imported'
+    }
+
+    for (const id of [
+      'filterSelect', 'brightness', 'contrast', 'saturation',
+      'overlayText', 'textColor', 'textSize', 'textPosition',
+      'speedSelect', 'audioVolume', 'exportResolution'
+    ]) {
+      if (state[id] !== undefined && $(id)) $(id).value = state[id]
+    }
+
+    applyFilters()
+    updateText()
+    video.playbackRate = Number($('speedSelect').value) || 1
+    audio.volume = Number($('audioVolume').value) / 100
+
+    video.currentTime = Math.min(
+      Math.max(0, Number(state.currentTime) || trimIn),
+      Math.max(0, video.duration - 0.05)
+    )
+
+    say('Project successfully opened: ' + project.name)
+  } catch (error) {
+    console.error(error)
+    say('Project open nahi hua: ' + error.message)
+  }
+}
 
 // Raees Studio Landscape Tool Panel
 const editorPanels = [...document.querySelectorAll('.editor-panel')]
