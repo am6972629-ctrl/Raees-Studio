@@ -1,0 +1,12 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "raees-studio-ai",
+  "main": "src/index.js",
+  "compatibility_date": "2026-12-10",
+  "ai": {
+    "binding": "AI"
+  },
+  "vars": {
+    "FIREBASE_PROJECT_ID": "raees-studio"
+  }
+}
