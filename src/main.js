@@ -208,7 +208,7 @@ App.addListener('backButton', () => {
 
 $('newVideoBtn').onclick = () => {
   $('homeScreen').style.display = 'none'
-  $('editorScreen').style.display = 'block'
+  $('editorScreen').style.display = 'flex'
   importVideo()
 }
 $('editPhotoBtn').onclick = () => alert('Photo Editor will be added soon.')
