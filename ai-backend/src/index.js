@@ -103,7 +103,16 @@ export default {
       ).trim();
 
       if (!output) {
-        return reply({ error: "AI ne empty response diya. Dobara try karein." }, 502);
+        const debug = {
+          type: typeof result,
+          keys: Object.keys(result || {}),
+          responseType: typeof result?.response,
+          choicesType: typeof result?.choices,
+          choicesLength: result?.choices?.length ?? null
+        };
+        return reply({
+          error: "AI_EMPTY_DIAGNOSTIC " + JSON.stringify(debug)
+        }, 502);
       }
 
       return reply({ ok: true, tool: "script", result: output });
