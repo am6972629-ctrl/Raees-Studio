@@ -777,3 +777,132 @@ audio{width:100%;margin-top:10px}
   .pro-tabs button{padding:9px;font-size:11px}
   .export-resolution{max-width:82px;font-size:11px}
 }
+
+/* RAEES STUDIO SEPARATE AUDIO TIMELINE */
+#raees-audio-timeline {
+  margin: 10px 0 3px;
+  padding: 9px;
+  background: #171717;
+  border: 1px solid #383838;
+  border-radius: 9px;
+  color: white;
+}
+.rat-heading {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  color: #c9b4ff;
+  font-size: 11px;
+  margin-bottom: 7px;
+}
+.rat-buttons {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 7px;
+}
+.rat-buttons button {
+  background: #38254f;
+  border: 1px solid #7653a8;
+  color: white;
+  border-radius: 6px;
+  padding: 7px 9px;
+  font-size: 10px;
+}
+.rat-scroll {
+  width: 100%;
+  height: 59px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  background: #101010;
+  border-radius: 6px;
+  touch-action: pan-x;
+}
+.rat-lane {
+  position: relative;
+  min-width: 100%;
+  height: 59px;
+  background: repeating-linear-gradient(
+    90deg, #1b1b1b 0, #1b1b1b 41px, #292929 42px
+  );
+}
+.rat-empty {
+  position: absolute;
+  left: 10px;
+  top: 21px;
+  color: #999;
+  font-size: 11px;
+}
+.rat-clip {
+  position: absolute;
+  top: 9px;
+  height: 41px;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  background: #176d72;
+  border: 1px solid #54d3c8;
+  border-radius: 5px;
+  color: white;
+  touch-action: none;
+  user-select: none;
+}
+.rat-clip.selected {
+  outline: 2px solid #d2b2ff;
+  background: #285c87;
+}
+.rat-edge {
+  flex: 0 0 17px;
+  height: 100%;
+  display: grid;
+  place-items: center;
+  background: #ffffff25;
+  font-size: 15px;
+  touch-action: none;
+}
+.rat-title {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  text-align: center;
+  font-size: 10px;
+  pointer-events: none;
+}
+.rat-playhead {
+  position: absolute;
+  z-index: 5;
+  top: 0;
+  left: 0;
+  width: 2px;
+  height: 100%;
+  background: white;
+  pointer-events: none;
+}
+.rat-playhead:before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -4px;
+  border-left: 5px solid transparent;
+  border-right: 5px solid transparent;
+  border-top: 8px solid white;
+}
+.rat-help {
+  display: block;
+  color: #aaa;
+  font-size: 9px;
+  margin-top: 6px;
+}
+#audioPlayer { display: none !important; }
+#audioStudioPanel { display: none !important; }
+
+@media(max-width:950px) {
+  #raees-audio-timeline {
+    margin: 5px 0 2px;
+    padding: 6px;
+  }
+  .rat-scroll, .rat-lane { height: 51px; }
+  .rat-clip { top: 7px; height: 37px; }
+  .rat-buttons button { padding: 6px 7px; }
+}

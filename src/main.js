@@ -1,4 +1,5 @@
 import { mountTimeline } from './timeline-ui.js'
+import { mountAudioTimeline } from './audio-timeline.js'
 import { App } from '@capacitor/app'
 import './style.css'
 
@@ -356,8 +357,10 @@ $('audioInput').onchange = () => {
   if (audioURL) URL.revokeObjectURL(audioURL)
   audioURL = URL.createObjectURL(file)
   audio.src = audioURL
+  audio.load()
+  audioTimeline.setSource(file)
   $('audioTrack').textContent = file.name
-  say('Audio imported. Play it using the audio controls.')
+  say('Audio imported to the separate timeline.')
 }
 $('audioVolume').oninput = () => audio.volume = $('audioVolume').value / 100
 $('removeAudio').onclick = () => {
@@ -366,6 +369,7 @@ $('removeAudio').onclick = () => {
   audio.load()
   if (audioURL) URL.revokeObjectURL(audioURL)
   audioURL = null
+  audioTimeline.setSource(null)
   $('audioTrack').textContent = 'No audio imported'
   say('Audio removed.')
 }
@@ -440,6 +444,7 @@ $('exportBtn').onclick = async () => {
 }
 
 mountTimeline()
+const audioTimeline = mountAudioTimeline({ video, audio, message })
 
 // Raees Studio Landscape Tool Panel
 const editorPanels = [...document.querySelectorAll('.editor-panel')]
@@ -489,12 +494,12 @@ $('speedTool').onclick = () => {
 }
 
 $('audioTool').onclick = () => {
-  showEditorPanel(4)
+  showEditorPanel(-1)
   $('audioInput').click()
-  say('Audio settings selected.')
+  say('Choose audio. It will appear below the video timeline.')
 }
 
-showEditorPanel(0)
+showEditorPanel(-1)
 
 
 /* Bottom toolbar actions */
