@@ -101,9 +101,18 @@ export default {
           const data = await providerResponse.json().catch(() => ({}));
 
           if (!providerResponse.ok) {
-            console.error("Agnes video create failed:", providerResponse.status);
+            const providerError = JSON.stringify(data).slice(0, 1200);
+            const retryAfter = providerResponse.headers.get("Retry-After");
+
+            console.error("Agnes video create failed:", JSON.stringify({
+              status: providerResponse.status,
+              retryAfter,
+              body: providerError
+            }));
+
             return reply({
-              error: data.message || data.error || "Video service abhi busy hai. Thori dair baad try karein."
+              error: "Agnes API error (" + providerResponse.status + "). Please try again later.",
+              retry_after: retryAfter
             }, providerResponse.status === 503 ? 503 : 502);
           }
 
