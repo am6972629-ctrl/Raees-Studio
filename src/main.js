@@ -69,7 +69,7 @@ document.querySelector('#app').innerHTML = `
 <header class="topbar">
   <div class="brand"><span>V</span> Raees Studio <small>EDITOR</small></div>
   <button class="home-back" id="homeBtn">⌂ Home</button>
-  <button class="export" id="exportBtn">Export WebM</button>
+  <select id="exportResolution" class="export-resolution"><option value="source">Original</option><option value="1080">1080p</option><option value="4k">4K</option><option value="8k">8K</option></select>\n  <button class="export" id="exportBtn">Export WebM</button>
 </header>
 <main>
 <section class="preview-section">
@@ -375,7 +375,14 @@ $('exportBtn').onclick = async () => {
     video.currentTime = trimIn
   }
   const canvas = document.createElement('canvas')
-  canvas.width = video.videoWidth || 1280
+  const sourceW = video.videoWidth || 1280
+    const sourceH = video.videoHeight || 720
+    const resolution = $('exportResolution')?.value || 'source'
+    if (resolution === '8k' && !confirm('8K export uses very high memory and may crash on this phone. Continue?')) return
+    const longEdge = resolution === '1080' ? 1920 : resolution === '4k' ? 3840 : resolution === '8k' ? 7680 : 0
+    const scale = longEdge ? longEdge / Math.max(sourceW, sourceH) : 1
+    canvas.width = Math.round(sourceW * scale)
+    canvas.height = Math.round(sourceH * scale)
   canvas.height = video.videoHeight || 720
   const ctx = canvas.getContext('2d')
   const stream = canvas.captureStream(30)
@@ -548,3 +555,6 @@ if (aiHomeButton) aiHomeButton.onclick = openAIStudio
 const aiNav = [...document.querySelectorAll('.home-nav span')]
   .find(item => item.textContent.includes('AI Lab'))
 if (aiNav) aiNav.onclick = openAIStudio
+
+import('./pro-tools.js');
+

@@ -729,3 +729,51 @@ audio{width:100%;margin-top:10px}
   .ai-studio-screen { padding:25px 5%; }
   .ai-grid { grid-template-columns:repeat(3,minmax(0,1fr)); }
 }
+
+/* RAEES STUDIO PRO TOOLS */
+.pro-tools-panel{margin-top:14px!important}
+.pro-tabs,.filter-categories{display:flex;gap:7px;overflow-x:auto;padding:5px 0 10px}
+.pro-tabs button,.filter-categories button,.transition-grid button,.ai-pro-grid button{
+  flex:0 0 auto;background:#29213f;color:#eee;border:1px solid #51416d;
+  border-radius:10px;padding:10px 13px;font-size:12px
+}
+.pro-tabs button.selected,.filter-categories button.selected{
+  background:#7545b8;border-color:#b99aff;color:white
+}
+.pro-page{padding-top:8px}
+.pro-page[hidden]{display:none!important}
+#filterSearch{width:100%;box-sizing:border-box;padding:12px;border-radius:10px;
+  background:#1b1930;color:white;border:1px solid #51416d;margin:8px 0}
+.filter-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;max-height:330px;overflow:auto}
+.filter-preset{background:#201d34;color:white;border:1px solid #39304e;
+  border-radius:10px;padding:9px 3px;min-width:0}
+.filter-preset.active{border:2px solid #b99aff;background:#392458}
+.filter-preset small{display:block;font-size:10px;white-space:normal}
+.filter-swatch{display:block;font-size:25px;margin-bottom:4px;color:#c6a4ff}
+#filterIntensity{width:100%;accent-color:#a77aff}
+#proResetFilter,.pro-page>button{background:#4d2e78;color:white;border:0;border-radius:9px;padding:10px;margin:5px}
+.sticker-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}
+.sticker-grid button{font-size:25px;padding:8px;background:#29213f;border:1px solid #51416d;border-radius:10px}
+#proStickerLayer{display:none;position:absolute;z-index:8;left:50%;top:45%;
+  transform:translate(-50%,-50%);font-size:65px;pointer-events:none;
+  filter:drop-shadow(0 3px 5px #000)}
+.transition-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.ai-pro-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.export-resolution{max-width:100px;background:#29213f;color:white;border:1px solid #51416d;border-radius:8px;padding:8px}
+.pro-fade{animation:proFade .8s}
+.pro-zoom{animation:proZoom .8s}
+.pro-flash{animation:proFlash .8s}
+.pro-spin{animation:proSpin .8s}
+.pro-slide{animation:proSlide .8s}
+.pro-blur{animation:proBlur .8s}
+@keyframes proFade{0%{opacity:.2}100%{opacity:1}}
+@keyframes proZoom{0%{transform:scale(.92)}100%{transform:scale(1)}}
+@keyframes proFlash{0%,40%{filter:brightness(2)}100%{filter:none}}
+@keyframes proSpin{0%{transform:rotate(-3deg) scale(.95)}100%{transform:rotate(0) scale(1)}}
+@keyframes proSlide{0%{transform:translateX(25px)}100%{transform:translateX(0)}}
+@keyframes proBlur{0%{filter:blur(8px)}100%{filter:blur(0)}}
+@media(max-width:480px){
+  .filter-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .pro-tabs button{padding:9px;font-size:11px}
+  .export-resolution{max-width:82px;font-size:11px}
+}
