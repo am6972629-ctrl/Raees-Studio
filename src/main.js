@@ -2,8 +2,42 @@ import { mountTimeline } from './timeline-ui.js'
 import './style.css'
 
 document.querySelector('#app').innerHTML = `
+<div id="homeScreen" class="home-screen">
+  <header class="home-header">
+    <div class="home-brand"><span>R</span> Raees Studio</div>
+    <div class="home-tagline">Create Without Limits</div>
+  </header>
+  <div class="home-search"><span>⌕</span><input id="homeSearch" placeholder="Search tools and projects..."></div>
+  <section class="welcome">
+    <div><small>WELCOME TO</small><h1>Raees Studio</h1><p>Your creativity. Your studio.</p></div>
+    <div class="welcome-icon">✦</div>
+  </section>
+  <div class="home-primary">
+    <button id="newVideoBtn" class="home-main-card"><span>＋</span><b>New Video</b><small>Start editing a video</small></button>
+    <button id="editPhotoBtn" class="home-main-card photo-card"><span>▧</span><b>Edit Photo</b><small>Photo tools coming soon</small></button>
+  </div>
+  <h3 class="home-heading">CREATE & EDIT</h3>
+  <div class="home-grid">
+    <button class="home-tool"><span>🎞️</span>Post Template</button>
+    <button class="home-tool"><span>✂️</span>AutoCut</button>
+    <button class="home-tool"><span>✨</span>Retouch</button>
+    <button class="home-tool"><span>🤖</span>AI Generator</button>
+    <button class="home-tool"><span>🖼️</span>Photo Tools</button>
+    <button class="home-tool"><span>📹</span>Shoot & Record</button>
+    <button class="home-tool"><span>⚡</span>Auto Enhance</button>
+    <button class="home-tool"><span>🎨</span>Cover Maker</button>
+    <button class="home-tool"><span>💬</span>Auto Captions</button>
+    <button class="home-tool"><span>✂</span>Remove BG</button>
+    <button class="home-tool"><span>🌌</span>AI Photo Editor</button>
+    <button class="home-tool"><span>🚀</span>Space</button>
+  </div>
+  <h3 class="home-heading">RECENT PROJECTS</h3>
+  <div class="recent-project"><span>🎬</span><div><b>No projects yet</b><small>Your edited videos will appear here.</small></div></div>
+  <nav class="home-nav"><span class="active">⌂<small>Edit</small></span><span>▦<small>Templates</small></span><span>✦<small>AI Lab</small></span><span>▤<small>Projects</small></span><span>♧<small>Me</small></span></nav>
+</div>
+<div id="editorScreen" class="editor-screen" style="display:none">
 <header class="topbar">
-  <div class="brand"><span>V</span> VibeX <small>EDITOR</small></div>
+  <div class="brand"><span>V</span> Raees Studio <small>EDITOR</small></div>
   <button class="export" id="exportBtn">Export WebM</button>
 </header>
 <main>
@@ -28,7 +62,7 @@ document.querySelector('#app').innerHTML = `
   </div>
 </section>
 <section class="timeline-section">
-  <div class="section-heading"><span>EDITING TIMELINE</span><span>VibeX Studio</span></div>
+  <div class="section-heading"><span>EDITING TIMELINE</span><span>Raees Studio</span></div>
   <div class="timeline">
     <div class="track-label">VIDEO</div>
     <div class="track" id="videoTrack">Your video will appear here</div>
@@ -113,13 +147,20 @@ document.querySelector('#app').innerHTML = `
   <button id="removeAudio">Remove Audio</button>
 </section>
 </main>
-<footer>VibeX Editor · Create Without Limits</footer>
+<footer>Raees Studio Editor · Create Without Limits</footer>
+</div>
 `
 
 const $ = id => document.getElementById(id)
 const video = $('video')
 const audio = $('audioPlayer')
 const message = $('message')
+$('newVideoBtn').onclick = () => {
+  $('homeScreen').style.display = 'none'
+  $('editorScreen').style.display = 'block'
+  importVideo()
+}
+$('editPhotoBtn').onclick = () => alert('Photo Editor will be added soon.')
 let videoURL = null
 let audioURL = null
 let trimIn = 0
@@ -301,7 +342,7 @@ $('exportBtn').onclick = async () => {
     const url = URL.createObjectURL(blob)
     const a = document.createElement('a')
     a.href = url
-    a.download = 'VibeX-Export.webm'
+    a.download = 'Raees Studio-Export.webm'
     a.click()
     setTimeout(() => URL.revokeObjectURL(url),30000)
     stream.getTracks().forEach(t => t.stop())
@@ -338,7 +379,7 @@ $('exportBtn').onclick = async () => {
 
 mountTimeline()
 
-// VibeX Landscape Tool Panel
+// Raees Studio Landscape Tool Panel
 const editorPanels = [...document.querySelectorAll('.editor-panel')]
 
 function showEditorPanel(index) {

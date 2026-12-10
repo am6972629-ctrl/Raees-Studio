@@ -278,3 +278,39 @@ audio{width:100%;margin-top:10px}
   .tools-section { grid-area: tools !important; }
   .editor-panel.active-panel { grid-area: panel !important; }
 }
+
+/* RAEES STUDIO HOME DASHBOARD */
+.home-screen{min-height:100vh;background:linear-gradient(155deg,#101c42 0%,#101629 42%,#090d18 100%);color:#fff;padding:22px 18px 90px;font-family:Arial,sans-serif;box-sizing:border-box}
+.home-header{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:22px}
+.home-brand{font-size:23px;font-weight:800;letter-spacing:-.7px}
+.home-brand span{display:inline-grid;place-items:center;background:linear-gradient(135deg,#42b8ff,#655cff);width:34px;height:34px;border-radius:11px;margin-right:7px}
+.home-tagline{font-size:11px;color:#aab9d7}
+.home-search{height:45px;border:1px solid #354568;background:#1a2742;border-radius:13px;display:flex;align-items:center;padding:0 13px;gap:10px;margin-bottom:20px}
+.home-search span{font-size:25px;color:#8fbaff}
+.home-search input{background:transparent;border:0;outline:0;color:white;width:100%;font-size:14px}
+.welcome{background:linear-gradient(115deg,#2459c9,#673fce);padding:22px;border-radius:18px;display:flex;justify-content:space-between;align-items:center;box-shadow:0 10px 30px #0004}
+.welcome small{font-size:10px;letter-spacing:2px;color:#d5e4ff}
+.welcome h1{font-size:27px;margin:7px 0}
+.welcome p{font-size:12px;margin:0;color:#e0e8ff}
+.welcome-icon{font-size:48px;color:#d9e8ff}
+.home-primary{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:17px 0 25px}
+.home-main-card{min-height:116px;border:1px solid #3d78df;border-radius:15px;background:linear-gradient(145deg,#214eaa,#172c5c);color:white;text-align:left;padding:14px;display:flex;flex-direction:column;gap:5px}
+.home-main-card span{font-size:25px}
+.home-main-card b{font-size:15px}
+.home-main-card small{font-size:10px;color:#c6d8ff}
+.home-main-card.photo-card{background:linear-gradient(145deg,#553ba5,#30245f);border-color:#7055c6}
+.home-heading{font-size:12px;letter-spacing:1.5px;color:#9eb6e6;margin:23px 0 13px}
+.home-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.home-tool{min-height:85px;background:#18243b;border:1px solid #293c5c;border-radius:13px;color:#eaf1ff;font-size:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:8px}
+.home-tool span{font-size:23px}
+.recent-project{display:flex;align-items:center;gap:13px;padding:14px;background:#18243b;border:1px solid #293c5c;border-radius:13px}
+.recent-project>span{font-size:27px}
+.recent-project div{display:flex;flex-direction:column;gap:5px}
+.recent-project b{font-size:12px}
+.recent-project small{font-size:10px;color:#9eacc5}
+.home-nav{position:fixed;z-index:20;bottom:0;left:0;right:0;background:#111b30;border-top:1px solid #30415f;display:flex;justify-content:space-around;padding:10px 4px max(10px,env(safe-area-inset-bottom))}
+.home-nav span{display:flex;flex-direction:column;align-items:center;gap:3px;color:#8495b5;font-size:19px;min-width:48px}
+.home-nav span.active{color:#62aaff}
+.home-nav small{font-size:9px}
+.editor-screen{min-height:100vh}
+@media(min-width:700px){.home-screen{max-width:760px;margin:auto}.home-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}

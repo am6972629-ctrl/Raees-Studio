@@ -16,7 +16,7 @@ export function mountTimeline() {
   panel.id = 'vibex-track-panel'
 
   panel.innerHTML = `
-    <h3>VibeX Multi-Track Timeline</h3>
+    <h3>Raees Studio Multi-Track Timeline</h3>
     <div class="track-actions">
       <button data-add="audio">+ Audio</button>
       <button data-add="text">+ Text</button>
