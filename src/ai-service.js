@@ -1,7 +1,7 @@
 import { getCurrentIdToken } from './firebase-auth.js'
 
 // Replace this with your deployed Cloudflare Worker URL.
-const AI_API_BASE = 'https://YOUR-WORKER-URL'
+const AI_API_BASE = 'https://raees-studio-ai.am6972629.workers.dev'
 
 export async function runScriptAI(prompt) {
   if (AI_API_BASE.includes('YOUR-WORKER-URL')) {
