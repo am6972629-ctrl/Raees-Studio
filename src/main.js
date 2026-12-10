@@ -784,12 +784,33 @@ document.querySelectorAll('[data-ai]').forEach(btn => {
   }
 })
 
-$('aiRunBtn').onclick = () => {
-  if (!$('aiPrompt').value.trim()) {
+$('aiRunBtn').onclick = async () => {
+  const prompt = $('aiPrompt').value.trim()
+  if (!prompt) {
     $('aiResult').textContent = 'Please enter your instructions first.'
     return
   }
-  $('aiResult').textContent = 'AI service is not connected yet. Your prompt is ready for the upcoming secure AI integration.'
+
+  if ($('aiToolTitle').textContent !== 'AI Script Writer') {
+    $('aiResult').textContent = 'This AI tool is coming next. Script Writer is the first connected tool.'
+    return
+  }
+
+  const button = $('aiRunBtn')
+  button.disabled = true
+  button.textContent = 'Generating...'
+  $('aiResult').textContent = 'Connecting securely to Raees Studio AI...'
+
+  try {
+    const { runScriptAI } = await import('./ai-service.js')
+    const result = await runScriptAI(prompt)
+    $('aiResult').textContent = result
+  } catch (error) {
+    $('aiResult').textContent = 'AI Error: ' + error.message
+  } finally {
+    button.disabled = false
+    button.textContent = '✦ Start AI'
+  }
 }
 
 // Open AI Studio from the home screen.

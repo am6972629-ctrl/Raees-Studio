@@ -17,6 +17,12 @@ const firebaseConfig = {
 const app = getApps().length ? getApp() : initializeApp(firebaseConfig)
 const auth = getAuth(app)
 
+export async function getCurrentIdToken() {
+  const user = auth.currentUser
+  if (!user) throw new Error('Please log in to use AI tools.')
+  return user.getIdToken()
+}
+
 export function initFirebaseAuth() {
   const home = document.getElementById('homeScreen')
   if (!home || document.getElementById('raees-auth')) return
