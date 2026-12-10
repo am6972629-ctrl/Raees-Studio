@@ -294,13 +294,17 @@ $('resetTrim').onclick = () => {
 }
 
 function applyFilters() {
-  video.style.filter =
-    `brightness(${$('brightness').value}%) contrast(${$('contrast').value}%) saturate(${$('saturation').value}%)`
+  const preset = $('filterSelect').value
+  const adjustments = [
+    `brightness(${Number($('brightness').value) / 100})`,
+    `contrast(${Number($('contrast').value) / 100})`,
+    `saturate(${Number($('saturation').value) / 100})`
+  ].join(' ')
+
+  video.style.filter = `${preset === 'none' ? '' : preset} ${adjustments}`.trim()
 }
 ;['brightness','contrast','saturation'].forEach(id => $(id).oninput = applyFilters)
-$('filterSelect').onchange = () => {
-  video.style.filter = $('filterSelect').value
-}
+$('filterSelect').onchange = applyFilters
 $('resetFilters').onclick = () => {
   $('brightness').value = 100
   $('contrast').value = 100
@@ -381,9 +385,10 @@ $('exportBtn').onclick = async () => {
     if (resolution === '8k' && !confirm('8K export uses very high memory and may crash on this phone. Continue?')) return
     const longEdge = resolution === '1080' ? 1920 : resolution === '4k' ? 3840 : resolution === '8k' ? 7680 : 0
     const scale = longEdge ? longEdge / Math.max(sourceW, sourceH) : 1
-    canvas.width = Math.round(sourceW * scale)
-    canvas.height = Math.round(sourceH * scale)
-  canvas.height = video.videoHeight || 720
+    canvas.width = Math.max(2, Math.round(sourceW * scale))
+    canvas.height = Math.max(2, Math.round(sourceH * scale))
+    canvas.width -= canvas.width % 2
+    canvas.height -= canvas.height % 2
   const ctx = canvas.getContext('2d')
   const stream = canvas.captureStream(30)
   try {
@@ -412,7 +417,7 @@ $('exportBtn').onclick = async () => {
   await video.play()
   function draw() {
     ctx.clearRect(0,0,canvas.width,canvas.height)
-    ctx.filter = video.style.filter || 'none'
+    ctx.filter = getComputedStyle(video).filter || 'none'
     ctx.drawImage(video,0,0,canvas.width,canvas.height)
     ctx.filter = 'none'
     const overlay = $('textOverlay')
@@ -440,8 +445,12 @@ mountTimeline()
 const editorPanels = [...document.querySelectorAll('.editor-panel')]
 
 function showEditorPanel(index) {
+  const requested = editorPanels[index]
+  const closeRequested = requested && requested.classList.contains('active-panel')
+  const activeIndex = closeRequested ? -1 : index
+
   editorPanels.forEach((panel, i) => {
-    panel.classList.toggle('active-panel', i === index)
+    panel.classList.toggle('active-panel', i === activeIndex)
   })
 
   document.querySelectorAll('.tools button').forEach(btn => {
@@ -454,13 +463,13 @@ function showEditorPanel(index) {
     2: 'textTool',
     3: 'speedTool',
     4: 'audioTool'
-  }[index]
+  }[activeIndex]
 
   if (selected) $(selected).classList.add('selected-tool')
 }
 
 $('trimTool').onclick = () => {
-  showEditorPanel(0)
+  showEditorPanel(-1)
   say('Trim settings selected.')
 }
 
